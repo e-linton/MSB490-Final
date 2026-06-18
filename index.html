@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chain Reaction: The Global Supply Chain Survival Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-guatemala">
+  <header class="topbar">
+    <div class="brand-block">
+      <div class="brand-mark" aria-hidden="true">SR</div>
+      <div>
+        <p class="eyebrow">Summit Roasters Co.</p>
+        <h1>Chain Reaction: The Global Supply Chain Survival Game</h1>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button id="instructionsButton" class="btn ghost playbook-btn" type="button">Instructions</button>
+      <button id="playbookButton" class="btn ghost playbook-btn" type="button">Risk Playbook</button>
+      <div class="role-pill">Global Operations Manager</div>
+    </div>
+  </header>
+
+  <main class="dashboard-shell">
+    <section class="setup-panel" aria-labelledby="setup-title">
+      <div class="section-heading">
+        <p class="eyebrow">Retail launch sourcing plan</p>
+        <h2 id="setup-title">Choose Your Supply Chain</h2>
+      </div>
+
+      <div id="setupSummary" class="setup-summary hidden" aria-live="polite"></div>
+
+      <div class="simulation-actions">
+        <button id="startSimulation" class="btn primary" type="button">Start Simulation</button>
+        <button id="drawCard" class="btn secondary" type="button" disabled>Draw Disruption Card</button>
+        <button id="resetSimulation" class="btn ghost" type="button">Reset</button>
+      </div>
+
+      <div class="control-group">
+        <div class="control-label">
+          <span>Supplier Country</span>
+          <strong id="supplierHint">Premium Arabica origin</strong>
+        </div>
+        <div id="supplierOptions" class="option-grid three-col" role="radiogroup" aria-label="Supplier country"></div>
+      </div>
+
+      <div class="control-group">
+        <div class="control-label">
+          <span>Shipping Method</span>
+          <strong id="shippingHint">Cheapest planned bulk option</strong>
+        </div>
+        <div id="shippingOptions" class="option-grid three-col" role="radiogroup" aria-label="Shipping method"></div>
+      </div>
+
+      <div class="control-group">
+        <div class="control-label">
+          <span>Risk Strategy</span>
+          <strong id="strategyHint">Default steady play</strong>
+        </div>
+        <div id="strategyOptions" class="option-grid three-col" role="radiogroup" aria-label="Risk strategy"></div>
+      </div>
+    </section>
+
+    <section class="metrics-panel" aria-labelledby="metrics-title">
+      <div class="panel-title-row">
+        <div>
+          <p class="eyebrow">Live command center</p>
+          <h2 id="metrics-title">Launch Metrics</h2>
+        </div>
+        <div class="round-tracker" aria-live="polite">
+          <span id="roundLabel">Round 0 of 3</span>
+          <div id="roundDots" class="round-dots" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <div class="metric-grid">
+        <article class="metric-card">
+          <span class="metric-label">Total Cost</span>
+          <strong id="costMetric">$0</strong>
+          <div class="metric-bar"><span id="costBar"></span></div>
+        </article>
+        <article class="metric-card">
+          <span class="metric-label">Lead Time</span>
+          <strong id="leadMetric">0 weeks</strong>
+          <div class="metric-bar"><span id="leadBar"></span></div>
+        </article>
+        <article class="metric-card">
+          <span class="metric-label">Customer Satisfaction</span>
+          <strong id="satisfactionMetric">0 / 100</strong>
+          <div class="metric-bar good"><span id="satisfactionBar"></span></div>
+        </article>
+        <article class="metric-card">
+          <span class="metric-label">Risk Score</span>
+          <strong id="riskMetric">0</strong>
+          <div class="metric-bar danger"><span id="riskBar"></span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="route-panel" aria-labelledby="route-title">
+      <div class="section-heading">
+        <p class="eyebrow">Origin-to-launch route</p>
+        <h2 id="route-title">Current Network</h2>
+      </div>
+      <div class="route-board">
+        <svg id="routeMap" class="route-map mode-ocean origin-guatemala" viewBox="0 0 720 300" role="img" aria-label="Supply route map from supplier country to United States retail launch">
+          <defs>
+            <marker id="routeArrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+              <path d="M1 1 L11 6 L1 11 Z" class="route-arrow"></path>
+            </marker>
+          </defs>
+          <rect x="0" y="0" width="720" height="300" rx="28" class="map-bg"></rect>
+          <rect x="48" y="72" width="205" height="162" rx="22" class="route-node"></rect>
+          <rect x="467" y="72" width="205" height="162" rx="22" class="route-node"></rect>
+          <text x="150.5" y="107" text-anchor="middle" class="node-eyebrow">SUPPLIER COUNTRY</text>
+          <text id="originLabel" x="150.5" y="136" text-anchor="middle" class="map-label">Guatemala</text>
+          <text id="originSubLabel" x="150.5" y="161" text-anchor="middle" class="map-sub-label">Mountain farm supplier</text>
+          <g class="origin-art" transform="translate(64 176)">
+            <path class="origin-ground" d="M0 48 C33 7 61 8 88 44 C114 11 150 8 189 48 Z"></path>
+            <path class="origin-hill main" d="M8 48 C30 16 55 6 84 47 Z"></path>
+            <path class="origin-hill second" d="M69 48 C99 13 133 2 181 48 Z"></path>
+            <path class="origin-field" d="M16 48 C45 33 66 32 87 47 M96 47 C124 28 148 28 172 47 M42 48 C65 24 74 20 88 47" ></path>
+            <path class="origin-water" d="M72 38 C86 32 94 34 103 42 C112 51 124 49 137 42"></path>
+            <path class="origin-tree" d="M28 49 v-14 M21 38 l7 -16 l8 16 Z M158 49 v-13 M151 38 l7 -15 l8 15 Z"></path>
+          </g>
+          <text x="569.5" y="108" text-anchor="middle" class="node-eyebrow">U.S. MARKET</text>
+          <text x="569.5" y="137" text-anchor="middle" class="map-label">Retail Launch</text>
+          <text x="569.5" y="162" text-anchor="middle" class="map-sub-label">Distribution Center</text>
+          <g class="warehouse-art" transform="translate(522 193) scale(0.82)">
+            <rect x="6" y="36" width="126" height="10" rx="2" class="pallet-base"></rect>
+            <rect x="18" y="4" width="32" height="32" class="box box-a"></rect>
+            <rect x="50" y="4" width="32" height="32" class="box box-b"></rect>
+            <rect x="82" y="4" width="32" height="32" class="box box-a"></rect>
+            <rect x="34" y="-24" width="32" height="28" class="box box-b"></rect>
+            <rect x="66" y="-24" width="32" height="28" class="box box-a"></rect>
+            <path d="M26 12 h9 M58 12 h9 M90 12 h9 M42 -15 h9 M74 -15 h9" class="box-mark"></path>
+          </g>
+          <path id="routePathRail" d="" class="route-path-rail"></path>
+          <path id="routePath" d="" class="route-path" marker-end="url(#routeArrow)"></path>
+          <circle id="originDot" cx="274" cy="153" r="5" class="origin-dot"></circle>
+          <circle id="destinationDot" cx="446" cy="153" r="5" class="destination-dot"></circle>
+          <text id="transportLabel" x="360" y="126" text-anchor="middle" class="transport-label">Ocean Freight</text>
+          <text id="transportDetail" x="360" y="190" text-anchor="middle" class="transport-detail">Planned vessel lane to the U.S.</text>
+        </svg>
+      </div>
+      <div id="routeFacts" class="route-facts"></div>
+    </section>
+
+    <section class="log-panel" aria-labelledby="log-title">
+      <div class="section-heading">
+        <p class="eyebrow">Simulation log</p>
+        <h2 id="log-title">Operations Notes</h2>
+      </div>
+      <div id="eventLog" class="event-log" aria-live="polite">
+        <p class="empty-state">Choose a plan, then start the simulation.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="playbookOverlay" class="playbook-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="playbook-title">
+    <section class="playbook-modal">
+      <div class="modal-heading">
+        <div>
+          <p class="eyebrow">risk mitigation playbook</p>
+          <h2 id="playbook-title">Summit Roasters Co. Playbook</h2>
+        </div>
+        <button id="closePlaybook" class="btn ghost" type="button">Close</button>
+      </div>
+      <div class="book-shell">
+        <div class="book-spine" aria-hidden="true"></div>
+        <article id="playbookPage" class="book-card"></article>
+      </div>
+      <div class="book-controls">
+        <button id="prevPlaybookPage" class="btn ghost" type="button">Previous</button>
+        <span id="playbookPageCount" class="page-count">Page 1 of 10</span>
+        <button id="nextPlaybookPage" class="btn secondary" type="button">Next</button>
+      </div>
+    </section>
+  </div>
+
+  <div id="instructionsOverlay" class="instructions-overlay" role="dialog" aria-modal="true" aria-labelledby="instructions-title">
+    <section class="instructions-card">
+      <div class="modal-heading">
+        <div>
+          <p class="eyebrow">Before you begin</p>
+          <h2 id="instructions-title">How to Play</h2>
+        </div>
+        <button id="closeInstructions" class="btn ghost" type="button">Close</button>
+      </div>
+      <div class="instructions-body">
+        <ol>
+          <li>Choose one supplier country, shipping method, and risk strategy for Summit Roasters Co.</li>
+          <li>Start the simulation to lock your launch plan and reveal the live dashboard metrics.</li>
+          <li>Draw one disruption card each round. Read the disruption, then flip to the mitigation side.</li>
+          <li>Choose one mitigation action. Your cost, lead time, satisfaction, and risk score will update.</li>
+          <li>Complete 3 rounds to receive your final performance rating and recommendation.</li>
+        </ol>
+        <p>You can open these instructions or the Risk Playbook from the top bar anytime during the game.</p>
+      </div>
+      <button id="startFromInstructions" class="btn primary full" type="button">Got It</button>
+    </section>
+  </div>
+
+  <div id="finalPanel" class="final-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="final-title">
+    <section class="final-popup-card">
+      <div class="modal-heading">
+        <div>
+          <p class="eyebrow">Final result</p>
+          <h2 id="final-title">Performance Rating</h2>
+        </div>
+      </div>
+      <div id="finalContent"></div>
+      <button id="returnToGame" class="btn primary full" type="button">Return to Gameplay and Reset</button>
+    </section>
+  </div>
+
+  <div id="cardOverlay" class="card-overlay hidden" aria-live="assertive">
+    <article id="disruptionCard" class="disruption-card" aria-label="Disruption card">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <div class="card-topline">
+            <span id="cardRound" class="card-kicker">Round 1</span>
+            <span id="cardRegion" class="region-chip">Global</span>
+          </div>
+          <h2 id="cardTitle">Disruption Title</h2>
+          <p id="cardDescription" class="card-description"></p>
+          <div id="cardImpacts" class="impact-list"></div>
+          <button id="flipMitigation" class="btn primary full" type="button">Mitigate Disruption</button>
+        </div>
+        <div class="card-face card-back">
+          <div class="card-topline">
+            <span class="card-kicker">Mitigation Desk</span>
+            <span class="region-chip">Choose 1 Action</span>
+          </div>
+          <h2>Mitigate Disruption</h2>
+          <p class="card-description">Select one response. The action will update the live launch metrics and close the card.</p>
+          <button id="reviewDisruption" class="btn ghost full" type="button">Review Disruption Card</button>
+          <div id="mitigationActions" class="mitigation-actions"></div>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
